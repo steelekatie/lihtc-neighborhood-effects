@@ -1,0 +1,233 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{parskip}
+\addtolength{\skip\footins}{0.2in}
+\usepackage[flushmargin]{footmisc}
+\usepackage{fancyhdr}
+\setlength{\headheight}{28pt}
+% Header on page 1 only; other pages keep just the page number
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{Katie Steele\\STAT 5900 Observational Studies}%
+  \fancyhead[R]{Fall 2026\\\href{https://github.com/steelekatie/lihtc-neighborhood-effects}{\texttt{GitHub repository}}}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\usepackage{setspace}
+\setstretch{1.2}
+\newcommand{\tk}[1]{\textcolor{red}{#1}}
+% Avoid single lines stranded at the top or bottom of a page
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\makeatletter
+\renewcommand{\fps@figure}{!htbp}
+\renewcommand{\fps@table}{!htbp}
+\makeatother
+
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\LARGE Do New LIHTC Developments Change Neighborhood Home Values?\par}
+\end{center}
+\vspace{0.5em}
+
+\section{Introduction}
+The Low-Income Housing Tax Credit (LIHTC) is the federal government's primary tool for financing affordable rental housing in the United States. A central question about the program is whether, and how, new LIHTC development changes the neighborhood surrounding it. New developments could replace vacant or deteriorated property and bring new investment to an area, raising its value. Or they could lower property values nearby, if buyers see subsidized housing as a sign of neighborhood decline or worry about concentrating low-income households.
+
+Prior research suggests that both outcomes can be realized, depending on the neighborhood. Existing studies of LIHTC projects find rising property values in declining or lower-income areas and falling values in higher-income areas. This paper asks whether similar effects appear for a more recent cohort of developments, completed in 2011 - 2013, across a national sample of neighborhoods. The analysis compares these developed tracts to matched tracts in the same metropolitan area, focusing on median home value and three homeowner outcomes.
+
+I find no detectable effect on median home value, overall or within lower- and higher-home-value neighborhood subgroups, and equivalence tests rule out effects larger than 5\% in either direction in all three groups. The clearest secondary result is in higher-value neighborhoods, where treated tracts gained about 48 more owner-occupied units after LIHTC development than their matched controls. Because treated and control tracts may still differ in unmeasured ways, I use a sensitivity analysis to ask how much hidden bias would be needed to explain this result away.
+
+
+\section{Background and prior research}
+Established under the Tax Reform Act of 1986, LIHTC incentivizes private developers to build and preserve affordable housing. Each year, the federal government distributes tax credits to  state housing finance agencies, which award them to developers through a competitive process. In return, developers keep a share of the units affordable to low-income households, generally for at least 30 years. Developers can receive up to 30 percent more tax credits for undertaking projects in high-poverty Qualified Census Tracts (QCTs) (Keightley 2023).
+
+Two studies are particularly relevant to this analysis. Baum-Snow and Marion (2009) exploit the discontinuity created by the QCT eligibility threshold to study LIHTC development in neighborhoods near the cutoff. They find that new developments increase homeowner turnover, raise property values in declining areas, and reduce the median household income in gentrifying neighborhoods. Diamond and McQuade (2019) use property transactions near LIHTC sites using a difference-in-differences approach. They find that development increases house prices  by about 6.5 percent in low-income neighborhoods but decreases them by about 2.5 percent in higher-income neighborhoods. Both studies conclude that the effect of LIHTC development depends on the baseline characteristics of the neighborhood in which it occurs.
+
+This study differs in its design, geography, and period of analysis. Because it does not use the QCT threshold, it can compare neighborhoods across a wider range of baseline home values rather  than only on those near the eligibility cutoff. It measures changes using tract-level ACS estimates instead of individual property transactions, which allows for examination of a national sample but captures neighborhood change at a coarser level. This analysis is also focused on projects placed in service from 2011 - 2013, providing evidence on a cohort of developments that occurred after the U.S. subprime mortgage crisis.
+
+
+\section{Data}
+\textbf{Data.} Project locations and completion dates come from the U.S. Department of Housing and Urban Development (HUD) national LIHTC database, which identifies each project's census tract, year placed in service, and construction type (HUD 2026). Tract characteristics are pulled from ACS five-year estimates for 2006 - 2010 as the baseline and 2015 - 2019 as the outcome (U.S. Census Bureau 2010, 2020). Both ACS releases are based on the 2010 census tract boundaries, so tracts can be compared across periods without a geographic crosswalk.
+
+\textbf{Treated and control tracts.} A tract is considered treated if it had at least one LIHTC project completed in 2011 - 2013; every 2011 - 2013 project in the tract was new construction; and the tract had no other LIHTC activity from 2000 - 2019. Control tracts had no recorded LIHTC activity at all from 2000 to 2019. Because many LIHTC projects involve renovating or rehabilitating existing buildings, I restrict to new construction to isolate the addition of brand new housing only. Excluding other LIHTC activity in the window reduces the possibility that the estimated change reflects either earlier developments or additional projects completed/underway during the outcome period.
+
+\textbf{Exclusions.} Seven states (Delaware, Georgia, Illinois, Indiana, Maryland, Nebraska, and Texas) are excluded because construction type is missing for a large share of their projects in the HUD database. Because matching is conducted within metropolitan areas, the analysis also drops tracts outside a metro area and metro areas containing no treated tract. Finally, I exclude tracts with fewer than 500 residents or 50 owner-occupied units in the 2010 ACS, and tracts whose median home value is missing or top-/bottom-coded in either ACS period.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Sampling step & Treated tracts \\
+\midrule
+2011 - 2013 new-construction cohort, outside the seven excluded states & 641 \\
+In a metropolitan area & 530 \\
+After size and data quality filters (final) & 512 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The final sample included 512 treated tracts from 169 metropolitan areas across 41 states, and 29,666 potential control tracts from the same metro areas.
+
+
+\section{Study design}
+
+\textbf{Number of controls.} Each of the 512 treated tracts is matched to two control tracts in the same metropolitan area, to ensure comparisons are between neighborhoods inside the same regional housing and labor markets. This produces 512 matched sets with 1,024 controls. Relative to pair matching, using two controls can reduce variance while still providing two close comparisons for each treated tract. I also considered variable-ratio matching, where the number of controls assigned to each treated tract depended on its propensity score (Pimentel, Yoon, and Keele 2015), but it would have meant dropping 35 treated tracts. 
+
+\textbf{Covariates.} Matching uses 15 tract characteristics measured in the 2010 ACS that could predict both LIHTC placement and how the neighborhood changes afterward. They describe the population, housing characteristics, and homeowners (Table 1).
+
+\textbf{Distance and soft caliper.} Potential matches are evaluated using rank-based Mahalanobis distance on the 15 covariates, under the constraint that treated and control tracts fall within the same metro area. Propensity scores are built using a logistic regression of treatment on the 15 covariates; a soft caliper adds a penalty for matching when two tracts' estimated propensity scores differ by more than 0.5 standard deviations of the logit propensity score.\enlargethispage{0.2in}\footnote{Before matching, trimming for propensity-score overlap removed 58 candidate controls and no treated tracts. None of the 58 appeared in the matched sets when matching was run without trimming, so trimming did not change the design.}
+
+\textbf{Fine balance.} Because LIHTC's effects may depend on a neighborhood's baseline characteristics, the match enforces fine balance on a 15-category variable created by combining each tract's within-metro median home-value quintile and its within-metro renter-share tertile. Fine balance requires that the treated and matched control groups have the same overall distribution across these categories, without demanding that each individual matched set aligns. This constraint was added after an initial match created imbalance in renter share and owner-occupied units across groups.
+
+\textbf{Balance.} Before matching, treated tracts had more renters (standardized mean difference 0.46), higher poverty rates (0.39), and lower median household incomes ($-$0.34) than candidate controls. After matching, every covariate has an absolute standardized mean difference below 0.08 (the largest is 0.076, for the share of housing units built in 2000 or later). Fine balance is also exact in all 15 home-value-by-renter-share categories.
+
+\input{table1_balance.tex}
+
+\section{Outcomes and inference}
+\textbf{Outcomes.} Each outcome is a tract-level change between the 2010 and 2019 ACS 5-year periods. The primary outcome is the change in log median home value, reported as a percentage change. The three secondary outcomes are the change in the number of owner-occupied units, the change in log median income among homeowners\enlargethispage{0.2in}\footnote{Owners' median income is unpublished in the 2019 ACS for 17 tracts (5 treated, 12 control; 1.0\% vs. 1.2\% overall), likely due to small sample sizes. Those matched sets are excluded for this outcome only.}, and the percentage point change in the share of recent movers to the tract.\footnote{The ACS counts an owner as a recent mover if they moved into their home in 2005 or later for the 2010 5-year survey, and in 2015 or later for the 2019 5-year.} Outcomes like median rent and the owner-occupancy rate are excluded because new LIHTC rental units mechanically change them.
+
+\textbf{Effect modification.} Since prior research suggests that effects differ by neighborhood, matched sets were split by the treated tract's within-metro home-value quintile: lower-value (quintiles 1 and 2, 259 sets) and higher-value (quintiles 3 - 5, 253 sets). Each of the four outcomes of interest is estimated for the full sample and the two subgroups, leading to 12 reported analyses.
+
+\textbf{Estimates and tests.} For each outcome, I estimate the average treatment effect on the treated tracts. Each treated tract's change is compared to the mean change of its two controls; the overall estimate is the mean of these differences within sets, reported with a two-sided 95\% confidence interval.
+
+Tests of no effect use a two-sided M-statistic for matched sets at $\alpha$ = 0.05. For the primary outcome (median home value), I also test whether the effect is small enough to treat as practically zero, defined here as within $\pm$5 percent.\footnote{The equivalence test is part of a three-sided testing approach (Goeman, Solari, and Stijnen 2010), which tests for a positive effect, a negative effect, and equivalence at once.} Equivalence is determined when one-sided tests reject both an effect of -5 percent and +5 percent at $\alpha$ = 0.05.
+
+\textbf{Sensitivity analysis.} Because LIHTC sites are not randomly assigned, a significant result could reflect an unmeasured covariate rather than LIHTC itself. For each significant result, I report Rosenbaum's (2010) $\Gamma$, the largest difference in treatment odds between matched tracts at which a significant or equivalence result still holds at 0.05. 
+
+
+\section{Results}
+New LIHTC development had no detectable effect on median home value; its clearest impact was an increase in owner-occupied units in higher-value neighborhoods (Table 2).
+
+
+
+
+\subsection{Median home value}
+Across all 512 matched sets, median home values in treated tracts increased by an estimated 0.4 percent more than those in their matched control tracts (95\% CI: $-$1.6 to +2.4 percent, p = 0.67). Equivalence tests provide further evidence that the average effect was smaller than $\pm$5 percent (Table 3) for the full sample and in both neighborhood home-value subgroups.
+
+\clearpage
+\begingroup
+\floatplacement{table}{H}
+\input{table2_results.tex}
+\vspace{1.5em}
+
+Equivalence is robust up to $\Gamma$ = 1.57 for all sets and $\Gamma$ = 1.72 for higher-value neighborhoods. Lower-value neighborhoods have the widest interval and are the most sensitive at $\Gamma$ = 1.16.
+
+\input{table3_equivalence.tex}
+\endgroup
+\vspace{1.5em}
+
+The subgroup estimates follow the direction found in earlier studies: Values rose slightly in lower-value neighborhoods (+1.5 percent, p = 0.34) and fell slightly in higher-value neighborhoods ($-$0.7 percent, p = 0.53), but here they are not significant findings. By individual home-value quintile (Figure 1), the estimates fall from about +1.5 percent in the lowest two quintiles to $-$2.4 percent in the highest, though every interval includes zero.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth,height=0.33\textheight,keepaspectratio]{fig1_home_value_by_quintile.pdf}
+\caption{Estimated effect on median home value, 2010 to 2019, by the treated tract's within-metro home-value quintile, with 95\% confidence intervals.}
+\end{figure}
+
+
+\FloatBarrier
+\subsection{Homeownership outcomes}
+In higher-value neighborhoods, treated tracts gained approximately 48 more owner-occupied units than their matched controls over the decade (95\% CI: +15 to +81, p = 0.0003). With 1,214 owner-occupied units on average in treated tracts before LIHTC development, this represents about a 4 percent increase. This same estimate was negative and not significant in lower-value neighborhoods ($-$15 units, p = 0.29); the two subgroups' estimates differed significantly (p = 0.002). The pooled estimate, +16 units (p = 0.056), mixes these two opposite patterns and does not reach significance at $\alpha$ = 0.05.
+
+The share of owners that had recently moved into higher-value tracts rose by 1.6 percentage points relative to controls (95\% CI: +0.4 to +2.8, p = 0.016). This estimate was slightly negative but not significant in lower-value tracts; again, the difference between the subgroup estimates was statistically significant (p = 0.011). Estimated effects on owners' median income were small and not significant in any group.
+
+Since the study reports 12 primary and secondary effect estimates in total, a Bonferroni correction across these analyses would require p $<$ (0.05/12) $\approx$ 0.0042 as a conservative significance threshold. The estimated increase in owner-occupied units in higher-value tracts (p = 0.0003) remains significant at this level, but the estimated homeowner turnover effect in those same tracts (p = 0.016) does not.
+
+
+\subsection{Sensitivity to hidden bias}
+The owner-occupied unit result for higher-value neighborhoods stays significant up to $\Gamma$ = 1.29, so a hidden covariate would need to make one tract in a matched set about 29 percent more likely to receive LIHTC than another with the same observed covariates to explain it away. This does not suggest the findings are particularly robust; an unmeasured confounder like a neighborhood's growth trajectory before 2011 could likely be this strong.
+
+The turnover result is even more sensitive. Recently moved-in owners in higher-value neighborhoods lose significance at $\Gamma$ = 1.07, so a very small amount of hidden bias could explain the result.
+
+
+\subsection{Spillover to adjacent tracts}
+If LIHTC effects spill into adjacent tracts, controls that border LIHTC tracts are partly treated.  In the main design, the median control lies 9.5 miles from its treated tract, but 14 percent of controls border their own treated tract. I tested excluding any candidate controls that bordered a treated tract at all (7 percent of the full control pool) and repeated the matching procedure. The results were essentially unchanged, with an estimated effect of +51 owner-occupied units in higher-value neighborhoods and $\Gamma$ = 1.37.
+
+
+\section{Limitations}
+\textbf{Strategic site selection.} The main threat to this study is that LIHTC sites are chosen through a process shaped by state scoring rules, local approval requirements, and political considerations (Khadduri 2013). Local opposition, often motivated by concerns about neighborhood impact, can block or deter LIHTC projects (Scally and Tighe 2015), so developments may be concentrated where opposition is weaker. If those neighborhoods also differ in ways the covariates do not capture, such as local amenities, residents' civic engagement, or earlier trends in housing demand, the comparison could be biased. My matching addresses differences in baseline levels but does not account for trends or characteristics before the 2010 ACS snapshot, and the sensitivity analysis shows that the main finding could be made not significant by a moderate unmeasured confounder.
+
+\textbf{Projects missing geocoding.} In the HUD database, 841 projects completed between 2000 and 2019 are missing a 2010 tract ID, so some tracts classified as controls might contain LIHTC housing, and/or some treated tracts might violate the group definition. This could bias estimates.
+
+\textbf{Filtering using data from outcome period.} The sample excludes tracts with unusable median home values in either ACS period, which could create bias if LIHTC development somehow affects whether a tract passes the filter. Treated tracts were somewhat more likely to be dropped for this reason (5 tracts, or 0.9 percent, compared with 0.3 percent of controls), but given the small number of affected tracts, any resulting bias would seemingly be minor.
+
+\textbf{Measurement.} ACS tract estimates can carry large margins of error, and median home value is self-reported by owners, which could reduce precision in the matching and outcomes. Tract-level medians may also hide effects concentrated much closer to a site, which Diamond and McQuade were able to uncover by working at the home transaction level.
+
+
+\section{Discussion and conclusion}
+New LIHTC construction completed in 2011 - 2013 produced no detectable change in tract median home values over the following years; equivalence tests show that the average effect was smaller than $\pm$5 percent, pooled and in both home-value subgroups. The estimates follow the pattern found in previous research --- positive in lower-value neighborhoods and negative in higher-value ones --- but are smaller than Diamond and McQuade's estimates and are not statistically significant. Measurement differences (Section 7) and the possibility that the post-crash housing market differed from the periods studied previously could explain the gap.
+
+Several mechanisms could account for the gain in owner-occupied units in higher-value neighborhoods. New LIHTC development might coincide with additional new construction in growing neighborhoods, or developers might choose to build in tracts that are already growing, which would mean that the results are attributable to location selection. A third, more mechanical possibility is that some new owner-occupied units belong to the developments themselves, e.g., condominiums for sale in mixed-income projects, which the HUD database does not record. These units would theoretically be most appealing for developers to build in higher-priced markets, which would fit with an effect concentrated in higher-value neighborhoods.  The sensitivity analysis cannot differentiate between these potential explanations.
+
+From a policy perspective, the results provide little support for avoiding LIHTC construction in higher-value neighborhoods out of concern that it will substantially reduce surrounding home values; equivalence testing shows rules out effects larger than 5 percent in either direction. And since baseline home value is only one dimension of a neighborhood's overall value and opportunity, these results do not establish that LIHTC causes neighborhood growth/decline or resolve the broader debate about developing in high-opportunity areas.
+
+Future work could build a tract boundary crosswalk, which would allow for incorporating pre-2006 neighborhood trends for matching, or for extending the outcome window beyond 2019. Follow-up investigations could also explore using block-level outcomes closer to each site; more directly address spillover concerns; or expand the analysis to other outcomes for a more holistic view of ``value.''
+
+
+\clearpage
+\section*{References}
+\begingroup\setlength{\parindent}{0pt}
+\hangindent=2em\hangafter=1 Baum-Snow, Nathaniel, and Justin Marion. 2009. ``The Effects of Low Income Housing Tax Credit Developments on Neighborhoods.'' \textit{Journal of Public Economics} 93 (5--6): 654--66. https://doi.org/10.1016/j.jpubeco.2009.01.001.
+
+\hangindent=2em\hangafter=1 Diamond, Rebecca, and Tim McQuade. 2019. ``Who Wants Affordable Housing in Their Backyard? An Equilibrium Analysis of Low-Income Property Development.'' \textit{Journal of Political Economy} 127 (3): 1063--1117. https://doi.org/10.1086/701354.
+
+\hangindent=2em\hangafter=1 Goeman, Jelle J., Aldo Solari, and Theo Stijnen. 2010. ``Three-Sided Hypothesis Testing: Simultaneous Testing of Superiority, Equivalence and Inferiority.'' \textit{Statistics in Medicine} 29 (20): 2117--25.
+
+\hangindent=2em\hangafter=1 HUD (U.S. Department of Housing and Urban Development). 2026. \textit{Low-Income Housing Tax Credit (LIHTC) Database}. Washington, DC: Office of Policy Development and Research. Accessed October 2026. https://lihtc.huduser.gov/.
+
+\hangindent=2em\hangafter=1 Keightley, Mark P. 2023. \textit{An Introduction to the Low-Income Housing Tax Credit}. CRS Report RS22389. Washington, DC: Congressional Research Service.
+
+\hangindent=2em\hangafter=1 Khadduri, Jill. 2013. \textit{Creating Balance in the Locations of LIHTC Developments: The Role of Qualified Allocation Plans}. Washington, DC: Poverty \& Race Research Action Council and Abt Associates.
+
+\hangindent=2em\hangafter=1 Pimentel, Samuel D., Frank Yoon, and Luke Keele. 2015. ``Variable-Ratio Matching with Fine Balance in a Study of the Peer Health Exchange.'' \textit{Statistics in Medicine} 34 (30): 4070--82. https://doi.org/10.1002/sim.6593.
+
+\hangindent=2em\hangafter=1 Rosenbaum, Paul R. 2010. Design of Observational Studies. New York: Springer.
+
+
+\hangindent=2em\hangafter=1 Scally, Corianne Payton, and J. Rosie Tighe. 2015. ``Democracy in Action?: NIMBY as Impediment to Equitable Affordable Housing Siting.'' \textit{Housing Studies} 30 (5): 749--69. https://doi.org/10.1080/02673037.2015.1013093.
+
+\hangindent=2em\hangafter=1 U.S. Census Bureau. 2010. \textit{American Community Survey 5-Year Estimates, 2006 - 2010}. Washington, DC: U.S. Census Bureau. Retrieved via the Census Data API.
+
+\hangindent=2em\hangafter=1 U.S. Census Bureau. 2020. \textit{American Community Survey 5-Year Estimates, 2015 - 2019}. Washington, DC: U.S. Census Bureau. Retrieved via the Census Data API.
+
+\endgroup
+
+\clearpage
+\appendix
+\section*{Appendix: Code}
+All code for this analysis is available at \href{https://github.com/steelekatie/lihtc-neighborhood-effects}{github.com/steelekatie/lihtc-neighborhood-effects}. Scripts run from the \texttt{R/} folder in this order:
+
+
+\begin{itemize}
+\item \texttt{00\_pull\_data.R}: pulls 2010 and 2019 ACS tract data and 2010 tract boundaries.
+\item \texttt{01\_build\_data.R}: cleans the HUD LIHTC file, defines treated and control tracts, and applies tract filters.
+\item \texttt{02\_design.R}: propensity score, overlap, k = 2 matching with fine balance, balance checks.
+\item \texttt{03\_analysis.R}: estimates, tests, effect modification, sensitivity analysis, and equivalence tests.
+\item \texttt{04\_tables\_plots.R}: paper tables and figures.
+\item \texttt{05\_rematch\_no\_adjacent.R}: spillover check in Section 6.4.
+\end{itemize}
+
+Shared settings and functions are in \texttt{config.R} and \texttt{functions.R}, which each script loads.
+
+\vspace{3em}
+
+\section*{AI Statement}
+I used Claude for assistance in organizing and cleaning up my code pipeline (debugging, building helper functions, creating tables for output, writing repo README); and to set up citations and LaTeX formatting for Overleaf ahead of submission.
+The design choices, analysis, and final report are my own.
+
+\end{document}
