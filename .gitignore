@@ -1,0 +1,26 @@
+# OS and R files
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+
+# LaTeX build files (if paper/ is compiled locally)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# old script versions and outputs from cut sections
+R/old/
+output/old/
+
+# derived data, rebuilt by running 01 - 05
+data/processed/
+
+# course materials, not project code
+docs/
+hw/
+paper/
